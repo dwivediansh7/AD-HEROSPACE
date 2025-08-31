@@ -1,0 +1,180 @@
+/* Modern Tech Skills Showcase Styling */
+.experience-section {
+  padding: 0 0 100px 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.experience-content {
+  display: flex;
+  min-height: 340px;
+  margin-bottom: 80px;
+}
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  margin-right: 25px;
+  border-left: 2px solid var(--lightest-navy);
+}
+
+.tab-btn {
+  text-align: left;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--slate);
+  font-family: var(--font-mono);
+  font-size: var(--fz-sm);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  color: var(--green);
+  background-color: var(--light-navy);
+}
+
+.tab-btn.active {
+  color: var(--green);
+  border-left: 2px solid var(--green);
+  margin-left: -2px;
+}
+
+.tab-content {
+  flex: 1;
+}
+
+.job {
+  display: none;
+}
+
+.job.active {
+  display: block;
+}
+
+.job h3 {
+  font-size: var(--fz-xxl);
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--lightest-slate);
+}
+
+.job .company {
+  color: var(--green);
+}
+
+.job-duration {
+  font-family: var(--font-mono);
+  font-size: var(--fz-xs);
+  margin-bottom: 25px;
+}
+
+.job-description {
+  padding: 0;
+  margin: 0;
+}
+
+.job-description li {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 10px;
+  color: var(--light-slate);
+}
+
+.job-description li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--green);
+}
+
+/* Skills Chart Styles */
+.skills-chart {
+  margin-top: 50px;
+}
+
+.skills-chart h3 {
+  font-size: var(--fz-xxl);
+  color: var(--lightest-slate);
+  margin-bottom: 30px;
+}
+
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.skill-bar {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-name {
+  font-family: var(--font-mono);
+  color: var(--lightest-slate);
+  margin-bottom: 8px;
+  font-size: var(--fz-sm);
+}
+
+.bar {
+  height: 10px;
+  background-color: var(--lightest-navy);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background-color: var(--green);
+  border-radius: 5px;
+  position: relative;
+}
+
+.percent {
+  position: absolute;
+  right: 0;
+  top: -25px;
+  font-family: var(--font-mono);
+  font-size: var(--fz-xxs);
+  color: var(--green);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .experience-content {
+    flex-direction: column;
+  }
+  
+  .tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    width: 100%;
+    margin-bottom: 30px;
+    border-left: none;
+    border-bottom: 2px solid var(--lightest-navy);
+  }
+  
+  .tab-btn {
+    border-left: none;
+    border-bottom: 2px solid transparent;
+    min-width: max-content;
+  }
+  
+  .tab-btn.active {
+    border-left: none;
+    border-bottom: 2px solid var(--green);
+    margin-left: 0;
+    margin-bottom: -2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .job h3 {
+    font-size: var(--fz-xl);
+  }
+}

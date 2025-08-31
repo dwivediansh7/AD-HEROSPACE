@@ -1,0 +1,256 @@
+.about-section {
+  padding: 100px 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 50px;
+  margin-bottom: 80px;
+}
+
+.about-text p {
+  margin-bottom: 15px;
+  color: var(--light-slate);
+}
+
+.highlight {
+  color: var(--green);
+}
+
+.text-highlight {
+  color: var(--green);
+  text-decoration: none;
+  position: relative;
+}
+
+.text-highlight:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--green);
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.3s;
+}
+
+.text-highlight:hover:after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 180px));
+  gap: 0px 10px;
+  padding: 0;
+  margin: 20px 0 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.skills-list li {
+  position: relative;
+  margin-bottom: 10px;
+  padding-left: 5px;
+  font-family: var(--font-mono);
+  font-size: var(--fz-sm);
+  color: var(--slate);
+}
+
+.skill-bullet {
+  color: var(--green);
+  margin-right: 10px;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .skills-list {
+    grid-template-columns: repeat(2, minmax(120px, 180px));
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-image {
+  position: relative;
+  max-width: 300px;
+  margin-left: auto;
+}
+
+.image-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  background-color: var(--green);
+}
+
+.image-wrapper::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  top: 0;
+  left: 0;
+  background-color: var(--navy);
+  mix-blend-mode: screen;
+  transition: var(--transition);
+}
+
+.image-wrapper:hover::before {
+  background-color: transparent;
+}
+
+.image-wrapper::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--green);
+  border-radius: 4px;
+  top: 20px;
+  left: 20px;
+  z-index: -1;
+  transition: var(--transition);
+}
+
+.image-wrapper:hover::after {
+  top: 15px;
+  left: 15px;
+}
+
+.about-image img {
+  border-radius: 4px;
+  mix-blend-mode: multiply;
+  filter: grayscale(100%) contrast(1);
+  transition: var(--transition);
+  width: 100%;
+  height: auto;
+}
+
+.about-image:hover img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+
+/* Timeline styles */
+.about-journey {
+  margin-top: 50px;
+}
+
+.about-journey h3 {
+  font-size: var(--fz-xxl);
+  color: var(--lightest-slate);
+  margin-bottom: 30px;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.timeline::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  background-color: var(--lightest-navy);
+  top: 0;
+  bottom: 0;
+  left: 50px;
+  margin-left: -1px;
+}
+
+.timeline-item {
+  padding: 10px 40px 10px 70px;
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.timeline-dot {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  left: 44px;
+  border-radius: 50%;
+  background-color: var(--green);
+  box-shadow: 0 0 0 4px var(--navy), 0 0 0 5px var(--green-tint);
+  z-index: 1;
+}
+
+.timeline-content {
+  background-color: var(--light-navy);
+  padding: 20px;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+  transition: var(--transition);
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+}
+
+.timeline-content h4 {
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: var(--fz-sm);
+  margin-bottom: 5px;
+}
+
+.timeline-content h5 {
+  color: var(--lightest-slate);
+  font-size: var(--fz-lg);
+  margin-bottom: 10px;
+}
+
+.timeline-content p {
+  color: var(--light-slate);
+  font-size: var(--fz-md);
+  margin: 0;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .about-image {
+    margin: 0 auto;
+  }
+  
+  .timeline::after {
+    left: 30px;
+  }
+  
+  .timeline-item {
+    padding-left: 50px;
+  }
+  
+  .timeline-dot {
+    left: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .skills-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .timeline-item {
+    padding-right: 0;
+  }
+}
